@@ -3,15 +3,85 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Formulaire rapport | Association Manager</title>
+    <title>Nouveau rapport | Association Manager</title>
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Formulaire rapport</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <a href="./rapports.html">← Retour aux rapports</a>
+            <h1 id="titre-formulaire-rapport">Nouveau rapport</h1>
+            <p>Les champs marqués d’un astérisque sont obligatoires.</p>
+          </div>
+        </div>
+        <p id="rapport-lecture-seule" class="form-message form-message--info" role="status" hidden></p>
+        <p id="erreur-formulaire-rapport" class="form-message" role="alert" hidden></p>
+
+        <section id="observation-rejet-formulaire" class="report-rejection" aria-labelledby="titre-observation-formulaire" hidden>
+          <h2 id="titre-observation-formulaire">Corrections demandées par l’administration</h2>
+          <p id="observation-admin-formulaire"></p>
+        </section>
+
+        <form id="formulaire-rapport" class="card stack" novalidate>
+          <input id="rapport-id" type="hidden">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="rapport-titre">Titre <span aria-hidden="true">*</span></label>
+              <input id="rapport-titre" name="titre" type="text" maxlength="200" required>
+              <p id="erreur-titre-rapport" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="rapport-type">Type <span aria-hidden="true">*</span></label>
+              <select id="rapport-type" name="type_rapport" required>
+                <option value="">Sélectionner un type</option>
+                <option value="activite">Activité</option>
+                <option value="reunion">Réunion</option>
+                <option value="mensuel">Mensuel</option>
+                <option value="annuel">Annuel</option>
+                <option value="special">Spécial</option>
+              </select>
+              <p id="erreur-type-rapport" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="rapport-date-activite">Date de l’activité</label>
+              <input id="rapport-date-activite" name="date_activite" type="date">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="rapport-contenu">Contenu</label>
+              <textarea id="rapport-contenu" name="contenu" rows="12" maxlength="20000"></textarea>
+            </div>
+          </div>
+
+          <section class="report-form-section" aria-labelledby="titre-documents-rapport">
+            <h2 id="titre-documents-rapport">Pièces jointes</h2>
+            <div id="zone-ajout-documents-rapport" class="form-field">
+              <label for="documents-rapport">Ajouter des fichiers</label>
+              <input id="documents-rapport" name="documents" type="file"
+                accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/tiff,image/avif,image/heic,image/heif" multiple>
+              <p class="form-hint">PDF ou images, 5 Mo maximum par fichier.</p>
+              <p id="fichiers-rapport-en-attente" class="text-muted" aria-live="polite"></p>
+              <p id="erreur-documents-rapport" class="form-error" hidden></p>
+            </div>
+            <div id="documents-rapport-existants" class="report-attachments"></div>
+          </section>
+
+          <div id="actions-formulaire-rapport" class="form-actions no-print">
+            <a class="button" href="./rapports.html">Annuler</a>
+            <button id="enregistrer-brouillon" class="button" type="submit" value="draft">
+              Enregistrer comme brouillon
+            </button>
+            <button id="transmettre-rapport" class="button button--primary" type="submit" value="transmit">
+              Transmettre
+            </button>
+          </div>
+        </form>
+      </main>
     </div>
     <script type="module" src="./js/pages/rapport-form.js"></script>
   </body>

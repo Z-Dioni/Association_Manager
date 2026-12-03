@@ -172,6 +172,12 @@ button.button--danger:hover {
   border-color: #c9e6d4;
 }
 
+.form-message--info {
+  color: #295e8b;
+  background: #eaf2f8;
+  border-color: #caddea;
+}
+
 .form-field label,
 .form-label {
   color: var(--color-heading);
@@ -238,6 +244,10 @@ button.button--danger:hover {
 .form-grid {
   display: grid;
   gap: var(--space-4);
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
 }
 
 .stats-grid {
@@ -666,6 +676,175 @@ dialog::backdrop {
   margin-top: var(--space-5);
 }
 
+.reports-table-section {
+  margin-top: var(--space-5);
+}
+
+.report-row--prioritaire {
+  background: color-mix(in srgb, var(--color-primary-soft), white 58%);
+}
+
+.report-row--prioritaire td:first-child {
+  border-left: 4px solid var(--color-primary);
+}
+
+.report-priority-label {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 750;
+}
+
+.report-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-color: color-mix(in srgb, var(--color-primary), var(--color-border) 72%);
+}
+
+.report-admin-actions h2,
+.report-admin-actions p {
+  margin-bottom: var(--space-1);
+}
+
+.report-form-section,
+.report-details {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.report-form-section h2,
+.report-details h2 {
+  margin-bottom: var(--space-4);
+}
+
+.report-rejection {
+  margin: var(--space-5) 0;
+  padding: var(--space-5);
+  color: #783c08;
+  background: #fff5df;
+  border: 1px solid #e8c77d;
+  border-left: 5px solid var(--color-warning);
+  border-radius: var(--radius-md);
+}
+
+.report-rejection h2 {
+  margin-bottom: var(--space-2);
+  color: #783c08;
+}
+
+.report-rejection p {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.report-attachments__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-attachments__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.report-document {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(var(--space-4), 4vw, var(--space-8));
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-print-header {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.report-print-header strong {
+  color: var(--color-heading);
+  font-size: var(--font-size-lg);
+}
+
+.report-print-header span {
+  color: var(--color-text-soft);
+  font-size: var(--font-size-sm);
+}
+
+.report-document__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.report-document__heading p {
+  margin-bottom: var(--space-1);
+}
+
+.report-document__heading h1 {
+  margin-top: var(--space-2);
+}
+
+.report-reference {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.report-details__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.report-details__list > div {
+  min-width: 0;
+}
+
+.report-details__list dt {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-soft);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.report-details__list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-content p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .member-photo {
   display: inline-block;
   width: 3rem;
@@ -861,6 +1040,10 @@ dialog::backdrop {
   }
 
   .member-details__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-details__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

@@ -54,6 +54,17 @@ Les photos et pièces jointes sont stockées dans les buckets privés
 temporaires. Les pièces jointes acceptées sont les PDF et les images JPEG,
 PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC ou HEIF, dans la limite de 5 Mo chacune.
 
+## Circuit des rapports
+
+Les agents créent d’abord un brouillon ; une transmission n’est effectuée
+qu’après l’enregistrement des pièces jointes. Seuls les brouillons et les
+rapports rejetés restent modifiables par l’agent. Côté administration, un
+rapport transmis passe d’abord « En cours », puis peut être validé ou rejeté
+avec un commentaire obligatoire. Les références et les dates de transmission
+ou de traitement restent gérées par la base et ses triggers.
+Les pièces jointes de rapports utilisent le bucket privé `documents-rapports`
+et les mêmes validations MIME et taille (5 Mo maximum par fichier).
+
 ## Lancement en local
 
 - Avec VS Code, ouvrez le dossier avec l'extension **Live Server**, puis lancez

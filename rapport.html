@@ -7,12 +7,107 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Détail du rapport</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading no-print">
+          <div>
+            <a href="./rapports.html">← Retour aux rapports</a>
+            <h1 id="titre-page-rapport">Détail du rapport</h1>
+            <p id="sous-titre-rapport" class="text-muted">Chargement…</p>
+          </div>
+          <div class="page-actions">
+            <button id="imprimer-rapport" class="button button--secondary" type="button">Imprimer</button>
+            <a id="modifier-rapport" class="button button--primary" href="#" hidden>Modifier</a>
+            <button id="supprimer-brouillon-rapport" class="button button--danger" type="button" hidden>
+              Supprimer le brouillon
+            </button>
+          </div>
+        </div>
+        <p id="erreur-fiche-rapport" class="form-message" role="alert" hidden></p>
+
+        <section id="actions-admin-rapport" class="card report-admin-actions no-print" aria-label="Actions de traitement" hidden>
+          <div>
+            <h2>Traitement administratif</h2>
+            <p id="aide-actions-admin-rapport" class="text-muted"></p>
+          </div>
+          <div class="page-actions">
+            <button id="marquer-en-cours" class="button button--primary" type="button" hidden>
+              Marquer en cours de traitement
+            </button>
+            <button id="valider-rapport" class="button button--primary" type="button" hidden>Valider</button>
+            <button id="rejeter-rapport" class="button button--danger" type="button" hidden>Rejeter</button>
+          </div>
+        </section>
+
+        <article id="fiche-rapport" class="print-document report-document" aria-labelledby="titre-impression-rapport" hidden>
+          <header class="report-print-header">
+            <strong>Association</strong>
+            <span>Rapport d’activité</span>
+          </header>
+          <div class="report-document__heading">
+            <div>
+              <p class="text-muted">Référence</p>
+              <p id="reference-rapport" class="report-reference">—</p>
+              <h1 id="titre-impression-rapport">Rapport</h1>
+            </div>
+            <div id="badge-statut-rapport"></div>
+          </div>
+
+          <section class="report-details" aria-labelledby="titre-infos-rapport">
+            <h2 id="titre-infos-rapport">Informations du rapport</h2>
+            <dl class="report-details__list">
+              <div><dt>Type</dt><dd id="detail-type-rapport">—</dd></div>
+              <div><dt>Cercle</dt><dd id="detail-cercle-rapport">—</dd></div>
+              <div><dt>Date de l’activité</dt><dd id="detail-date-activite">—</dd></div>
+              <div><dt>Date de rédaction</dt><dd id="detail-date-redaction">—</dd></div>
+              <div><dt>Date de transmission</dt><dd id="detail-date-transmission">—</dd></div>
+              <div><dt>Date de traitement</dt><dd id="detail-date-traitement">—</dd></div>
+            </dl>
+          </section>
+
+          <section id="observation-rejet-rapport" class="report-rejection" aria-labelledby="titre-observation-admin" hidden>
+            <h2 id="titre-observation-admin">Observation de l’administration</h2>
+            <p id="texte-observation-admin"></p>
+          </section>
+
+          <section class="report-details report-content" aria-labelledby="titre-contenu-rapport">
+            <h2 id="titre-contenu-rapport">Contenu</h2>
+            <p id="contenu-rapport"></p>
+          </section>
+
+          <section class="report-details report-attachments" aria-labelledby="titre-pieces-rapport">
+            <h2 id="titre-pieces-rapport">Pièces jointes</h2>
+            <p id="erreur-pieces-rapport" class="form-message no-print" role="alert" hidden></p>
+            <ul id="liste-pieces-rapport" class="report-attachments__list"></ul>
+            <p id="pieces-rapport-vides" class="text-muted">Aucune pièce jointe.</p>
+          </section>
+        </article>
+      </main>
     </div>
+
+    <dialog id="modal-rejet-rapport" aria-labelledby="titre-modal-rejet">
+      <div class="modal__header">
+        <h2 id="titre-modal-rejet">Rejeter le rapport</h2>
+      </div>
+      <form id="formulaire-rejet-rapport">
+        <div class="modal__body stack">
+          <p>Un commentaire expliquant les corrections attendues est obligatoire.</p>
+          <p id="erreur-rejet-rapport" class="form-message" role="alert" hidden></p>
+          <div class="form-field">
+            <label for="commentaire-rejet-rapport">Commentaire <span aria-hidden="true">*</span></label>
+            <textarea id="commentaire-rejet-rapport" rows="5" maxlength="2000" required></textarea>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button id="annuler-rejet-rapport" class="button" type="button">Annuler</button>
+          <button id="confirmer-rejet-rapport" class="button button--danger" type="submit">Confirmer le rejet</button>
+        </div>
+      </form>
+    </dialog>
     <script type="module" src="./js/pages/rapport.js"></script>
   </body>
 </html>

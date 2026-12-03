@@ -67,9 +67,93 @@
   .table-section,
   .member-profile,
   .member-details,
+  .report-document,
+  .report-details,
+  .report-rejection,
   .print-keep-together {
     break-inside: avoid;
     box-shadow: none;
+  }
+
+  .report-document {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .report-document > section {
+    margin-top: 7mm;
+  }
+
+  .report-print-header {
+    margin-bottom: 10mm;
+    padding-bottom: 4mm;
+    border-bottom: 1.5pt solid #244f69;
+  }
+
+  .report-print-header strong {
+    font-size: 15pt;
+  }
+
+  .report-print-header span {
+    color: #435261;
+  }
+
+  .report-document__heading {
+    margin-bottom: 8mm;
+  }
+
+  .report-reference {
+    margin-bottom: 2mm;
+    color: #172635;
+    font-size: 13pt;
+  }
+
+  .report-details {
+    padding-top: 4mm;
+    border-top: 1px solid #b8c5d0;
+  }
+
+  .report-details h2,
+  .report-rejection h2 {
+    margin-bottom: 4mm;
+  }
+
+  .report-details__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm 8mm;
+  }
+
+  .report-details__list dt {
+    color: #435261;
+    font-size: 8pt;
+  }
+
+  .report-details__list dd,
+  .report-content p {
+    font-size: 10pt;
+  }
+
+  .report-rejection {
+    padding: 4mm;
+    color: #172635;
+    background: #fff;
+    border: 1px solid #8a969f;
+    border-left: 3pt solid #84510b;
+    border-radius: 0;
+  }
+
+  .report-rejection h2 {
+    color: #172635;
+  }
+
+  .report-attachments__item {
+    padding: 2mm 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #d5dce1;
+    border-radius: 0;
   }
 
   .member-profile {

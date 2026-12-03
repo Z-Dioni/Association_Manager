@@ -15,6 +15,7 @@ export const DOCUMENT_MIME_TYPES = new Set([
 ]);
 
 const SIGNED_URL_SECONDS = 300;
+const BUCKETS_DOCUMENTS = new Set(['documents-membres', 'documents-rapports']);
 
 function verifierIdentifiants(identifiants) {
   for (const [label, value] of Object.entries(identifiants)) {
@@ -42,16 +43,24 @@ function identifiantFichierUnique() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function validerDocumentMembre(file) {
+export function validerDocument(file) {
   if (!(file instanceof File)) {
     throw new TypeError('Sélectionnez un fichier valide.');
   }
   if (!DOCUMENT_MIME_TYPES.has(file.type)) {
-    throw new TypeError('Les pièces jointes doivent être au format PDF ou image (JPEG, PNG, WebP, GIF).');
+    throw new TypeError('Les pièces jointes doivent être au format PDF ou image pris en charge.');
   }
   if (file.size > MAX_DOCUMENT_BYTES) {
     throw new TypeError('Chaque pièce jointe doit faire 5 Mo maximum.');
   }
+}
+
+export function validerDocumentMembre(file) {
+  validerDocument(file);
+}
+
+export function validerDocumentRapport(file) {
+  validerDocument(file);
 }
 
 export async function uploadPhotoMembre(cercleId, membreId, blob) {
@@ -70,19 +79,18 @@ export async function uploadPhotoMembre(cercleId, membreId, blob) {
   return data.path;
 }
 
-export async function uploadDocumentMembre(cercleId, membreId, file) {
-  verifierIdentifiants({ cercle: cercleId, membre: membreId });
-  validerDocumentMembre(file);
-
+async function uploadDocument(bucket, cercleId, recordId, file) {
+  verifierIdentifiants({ cercle: cercleId, enregistrement: recordId });
+  validerDocument(file);
   const nom = nomFichierNettoye(file.name);
   const identifiant = identifiantFichierUnique();
   const point = nom.lastIndexOf('.');
   const nomUnique = point > 0
     ? `${nom.slice(0, point)}-${identifiant}${nom.slice(point)}`
     : `${nom}-${identifiant}`;
-  const path = `${cercleId}/${membreId}/${nomUnique}`;
+  const path = `${cercleId}/${recordId}/${nomUnique}`;
   const { data, error } = await supabase.storage
-    .from('documents-membres')
+    .from(bucket)
     .upload(path, file, { contentType: file.type, upsert: false });
   if (error) {
     throw error;
@@ -90,8 +98,16 @@ export async function uploadDocumentMembre(cercleId, membreId, file) {
   return data.path;
 }
 
+export async function uploadDocumentMembre(cercleId, membreId, file) {
+  return uploadDocument('documents-membres', cercleId, membreId, file);
+}
+
+export async function uploadDocumentRapport(cercleId, rapportId, file) {
+  return uploadDocument('documents-rapports', cercleId, rapportId, file);
+}
+
 export async function creerUrlSignee(bucket, path, downloadName = '') {
-  if (!['photos-membres', 'documents-membres'].includes(bucket) || !path) {
+  if (!['photos-membres', ...BUCKETS_DOCUMENTS].includes(bucket) || !path) {
     throw new TypeError('Le fichier demandé est invalide.');
   }
   const { data, error } = await supabase.storage
@@ -111,7 +127,7 @@ export async function creerUrlSignee(bucket, path, downloadName = '') {
 }
 
 export async function supprimerFichierStocke(bucket, path) {
-  if (!['photos-membres', 'documents-membres'].includes(bucket) || !path) {
+  if (!['photos-membres', ...BUCKETS_DOCUMENTS].includes(bucket) || !path) {
     throw new TypeError('Le fichier à supprimer est invalide.');
   }
   const { error } = await supabase.storage.from(bucket).remove([path]);
