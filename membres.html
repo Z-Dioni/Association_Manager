@@ -12,8 +12,80 @@
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Membres</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="text-muted">Gestion de l’association</p>
+            <h1>Membres</h1>
+            <p>Consultez et gérez les membres de votre espace.</p>
+          </div>
+          <div class="page-actions no-print">
+            <a class="button button--primary" href="./membre-form.html">Nouveau membre</a>
+            <button id="exporter-pdf" class="button" type="button">Exporter PDF</button>
+            <button id="exporter-excel" class="button" type="button">Exporter Excel</button>
+          </div>
+        </div>
+
+        <p id="message-liste" class="form-message" role="alert" hidden></p>
+
+        <form id="filtres-membres" class="filter-bar" role="search">
+          <div class="form-field">
+            <label for="recherche-membres">Rechercher un membre</label>
+            <input id="recherche-membres" name="recherche" type="search"
+              placeholder="Nom, prénom ou code" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="filtre-statut-membre">Statut</label>
+            <select id="filtre-statut-membre" name="statut">
+              <option value="">Tous les statuts</option>
+              <option value="actif">Actif</option>
+              <option value="inactif">Inactif</option>
+            </select>
+          </div>
+          <div id="champ-filtre-cercle" class="form-field" hidden>
+            <label for="filtre-cercle-membre">Cercle</label>
+            <select id="filtre-cercle-membre" name="cercle_id">
+              <option value="">Tous les cercles</option>
+            </select>
+          </div>
+          <div class="filter-bar__actions">
+            <button class="button button--primary" type="submit">Rechercher</button>
+            <button class="button" type="reset">Effacer</button>
+          </div>
+        </form>
+
+        <p id="erreur-membres" class="form-message" role="alert" hidden></p>
+        <section class="table-section members-table-section" aria-label="Liste des membres">
+          <div id="membres-vides" class="empty-state" hidden>
+            <span class="empty-state__icon" aria-hidden="true">⌕</span>
+            <h2>Aucun membre trouvé</h2>
+            <p>Modifiez les filtres ou créez un nouveau membre.</p>
+          </div>
+          <div id="table-membres" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Photo</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Nom complet</th>
+                  <th scope="col">Sexe</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col">Cercle</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-membres"></tbody>
+            </table>
+          </div>
+          <nav id="pagination-membres" class="pagination"
+            aria-label="Pagination des membres" hidden></nav>
+        </section>
+      </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <script type="module" src="./js/pages/membres.js"></script>
   </body>
 </html>

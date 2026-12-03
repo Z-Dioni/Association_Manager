@@ -41,6 +41,19 @@ Elles permettent de rechercher et filtrer les cercles, modifier leurs
 informations ou leur statut, consulter les membres et rapports associés, et
 affecter un agent existant à un cercle.
 
+## Gestion des membres
+
+Les pages `membres.html`, `membre-form.html` et `membre.html` sont disponibles
+aux administrateurs et aux agents. Les agents restent limités à leur cercle par
+la RLS et le formulaire verrouille ce cercle. La liste est paginée côté serveur
+et les exports PDF/Excel portent sur l’ensemble des résultats correspondant
+aux filtres actifs, pas uniquement sur la page affichée.
+
+Les photos et pièces jointes sont stockées dans les buckets privés
+`photos-membres` et `documents-membres`. Les liens de lecture sont signés et
+temporaires. Les pièces jointes acceptées sont les PDF et les images JPEG,
+PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC ou HEIF, dans la limite de 5 Mo chacune.
+
 ## Lancement en local
 
 - Avec VS Code, ouvrez le dossier avec l'extension **Live Server**, puis lancez
@@ -54,8 +67,8 @@ affecter un agent existant à un cercle.
   Ouvrez ensuite l'URL locale indiquée par `serve` (généralement
   `http://localhost:3000`).
 
-Les pages métier ne sont pas encore implémentées ; le dépôt contient leur
-structure et des écrans d'attente.
+Les autres pages métier sont prévues dans l’architecture du projet et seront
+ajoutées progressivement.
 
 ## Déploiement sur Vercel
 

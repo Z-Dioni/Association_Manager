@@ -65,9 +65,91 @@
   .card,
   .stat-card,
   .table-section,
+  .member-profile,
+  .member-details,
   .print-keep-together {
     break-inside: avoid;
     box-shadow: none;
+  }
+
+  .member-profile {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .member-print-header {
+    margin-bottom: 10mm;
+    padding-bottom: 4mm;
+    border-bottom: 1.5pt solid #244f69;
+  }
+
+  .member-print-header strong {
+    font-size: 15pt;
+  }
+
+  .member-print-header span {
+    color: #435261;
+  }
+
+  .member-profile__heading {
+    display: flex;
+    margin-bottom: 8mm;
+  }
+
+  .member-photo--large {
+    width: 35mm;
+    height: 35mm;
+    border: 1px solid #8a969f;
+    border-radius: 2mm;
+  }
+
+  .member-code {
+    margin-bottom: 2mm;
+    color: #172635;
+    font-size: 13pt;
+  }
+
+  .member-details {
+    margin-top: 7mm;
+    padding-top: 4mm;
+    border-top: 1px solid #b8c5d0;
+  }
+
+  .member-details h2 {
+    margin-bottom: 4mm;
+  }
+
+  .member-details__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm 8mm;
+  }
+
+  .member-details__list dt {
+    color: #435261;
+    font-size: 8pt;
+  }
+
+  .member-details__list dd {
+    font-size: 10pt;
+  }
+
+  .member-document-list {
+    gap: 2mm;
+    margin-top: 0;
+  }
+
+  .member-document-list__item {
+    padding: 2mm 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #d5dce1;
+    border-radius: 0;
+  }
+
+  .member-document-list__item .button {
+    display: none !important;
   }
 
   .responsive-table {

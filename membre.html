@@ -7,11 +7,63 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Fiche membre</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading no-print">
+          <div>
+            <a href="./membres.html">← Retour aux membres</a>
+            <h1 id="titre-page-membre">Fiche membre</h1>
+            <p id="sous-titre-membre" class="text-muted">Chargement…</p>
+          </div>
+          <div class="page-actions">
+            <button id="imprimer-membre" class="button button--secondary" type="button">Imprimer la fiche</button>
+            <a id="modifier-membre" class="button button--primary" href="#">Modifier</a>
+          </div>
+        </div>
+        <p id="erreur-fiche-membre" class="form-message" role="alert" hidden></p>
+
+        <article id="fiche-membre" class="print-document member-profile" aria-labelledby="titre-impression-membre" hidden>
+          <header class="member-print-header">
+            <strong>Association</strong>
+            <span>Fiche individuelle de membre</span>
+          </header>
+          <div class="member-profile__heading">
+            <img id="photo-fiche-membre" class="member-photo member-photo--large" alt="" hidden>
+            <div>
+              <p class="text-muted">Code membre</p>
+              <p id="code-fiche-membre" class="member-code">—</p>
+              <h1 id="titre-impression-membre">Fiche membre</h1>
+              <div id="statut-fiche-membre"></div>
+            </div>
+          </div>
+
+          <section class="member-details" aria-labelledby="titre-infos-membre">
+            <h2 id="titre-infos-membre">Informations personnelles</h2>
+            <dl class="member-details__list">
+              <div><dt>Nom</dt><dd id="fiche-nom">—</dd></div>
+              <div><dt>Prénom</dt><dd id="fiche-prenom">—</dd></div>
+              <div><dt>Sexe</dt><dd id="fiche-sexe">—</dd></div>
+              <div><dt>Date de naissance</dt><dd id="fiche-date-naissance">—</dd></div>
+              <div><dt>Téléphone</dt><dd id="fiche-telephone">—</dd></div>
+              <div><dt>Adresse / localité</dt><dd id="fiche-adresse">—</dd></div>
+              <div><dt>Cercle</dt><dd id="fiche-cercle">—</dd></div>
+              <div><dt>Statut</dt><dd id="fiche-statut">—</dd></div>
+              <div><dt>Date d’enregistrement</dt><dd id="fiche-date-enregistrement">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="member-details member-attachments" aria-labelledby="titre-pieces-membre">
+            <h2 id="titre-pieces-membre">Pièces jointes</h2>
+            <div id="erreur-pieces-membre" class="form-message no-print" role="alert" hidden></div>
+            <ul id="liste-pieces-membre" class="member-document-list"></ul>
+            <p id="pieces-membre-vides" class="text-muted">Aucune pièce jointe.</p>
+          </section>
+        </article>
+      </main>
     </div>
     <script type="module" src="./js/pages/membre.js"></script>
   </body>

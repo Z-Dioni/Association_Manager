@@ -3,15 +3,107 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Formulaire membre | Association Manager</title>
+    <title>Nouveau membre | Association Manager</title>
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Formulaire membre</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <a href="./membres.html">← Retour aux membres</a>
+            <h1 id="titre-formulaire-membre">Nouveau membre</h1>
+            <p>Les champs marqués d’un astérisque sont obligatoires.</p>
+          </div>
+        </div>
+
+        <p id="erreur-formulaire-membre" class="form-message" role="alert" hidden></p>
+        <form id="formulaire-membre" class="card stack" novalidate>
+          <input id="membre-id" type="hidden">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="membre-nom">Nom <span aria-hidden="true">*</span></label>
+              <input id="membre-nom" name="nom" type="text" maxlength="120" autocomplete="family-name" required>
+              <p id="erreur-nom" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="membre-prenom">Prénom <span aria-hidden="true">*</span></label>
+              <input id="membre-prenom" name="prenom" type="text" maxlength="120" autocomplete="given-name" required>
+              <p id="erreur-prenom" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="membre-sexe">Sexe</label>
+              <select id="membre-sexe" name="sexe">
+                <option value="">Non renseigné</option>
+                <option value="F">Féminin</option>
+                <option value="M">Masculin</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="membre-date-naissance">Date de naissance</label>
+              <input id="membre-date-naissance" name="date_naissance" type="date">
+              <p id="erreur-date-naissance" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="membre-telephone">Téléphone</label>
+              <input id="membre-telephone" name="telephone" type="tel" maxlength="40" autocomplete="tel">
+            </div>
+            <div class="form-field">
+              <label for="membre-adresse">Adresse / localité</label>
+              <textarea id="membre-adresse" name="adresse" rows="3" maxlength="500" autocomplete="street-address"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="membre-cercle">Cercle <span aria-hidden="true">*</span></label>
+              <select id="membre-cercle" name="cercle_id" required></select>
+              <p id="aide-cercle" class="form-hint" hidden>Le cercle est fixé à votre cercle d’affectation.</p>
+              <p id="erreur-cercle" class="form-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="membre-statut">Statut</label>
+              <select id="membre-statut" name="statut" required>
+                <option value="actif">Actif</option>
+                <option value="inactif">Inactif</option>
+              </select>
+            </div>
+          </div>
+
+          <section class="member-form-section" aria-labelledby="titre-photo-membre">
+            <h2 id="titre-photo-membre">Photo de profil</h2>
+            <div class="member-photo-editor">
+              <img id="apercu-photo-membre" class="member-photo member-photo--large" alt="Aperçu de la photo du membre" hidden>
+              <p id="photo-membre-vide" class="text-muted">Aucune photo sélectionnée.</p>
+              <div class="form-field">
+                <label for="photo-membre">Choisir une photo</label>
+                <input id="photo-membre" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="form-hint">La photo sera redimensionnée à 800 px maximum et enregistrée en JPEG.</p>
+                <p id="erreur-photo-membre" class="form-error" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="member-form-section" aria-labelledby="titre-documents-membre">
+            <h2 id="titre-documents-membre">Pièces jointes</h2>
+            <div class="form-field">
+              <label for="documents-membre">Ajouter des fichiers</label>
+              <input id="documents-membre" name="documents" type="file"
+                accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/tiff,image/avif,image/heic,image/heif" multiple>
+              <p class="form-hint">PDF ou images, 5 Mo maximum par fichier.</p>
+              <p id="fichiers-en-attente" class="text-muted" aria-live="polite"></p>
+              <p id="erreur-documents-membre" class="form-error" hidden></p>
+            </div>
+            <div id="documents-existants" class="member-document-list" aria-live="polite"></div>
+          </section>
+
+          <div class="form-actions no-print">
+            <a class="button" href="./membres.html">Annuler</a>
+            <button id="enregistrer-membre" class="button button--primary" type="submit">Enregistrer le membre</button>
+          </div>
+        </form>
+      </main>
     </div>
     <script type="module" src="./js/pages/membre-form.js"></script>
   </body>
