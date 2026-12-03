@@ -101,3 +101,5 @@ ou en cours de traitement restent en lecture seule.
   rejetés peuvent être corrigés par un agent.
 - **Page qui ne se charge pas** : actualisez la page. Si le problème persiste,
   déconnectez-vous puis reconnectez-vous et signalez le message affiché.
+- **Erreur de verrou de session** : fermez les autres onglets de l’application,
+  rechargez la page et reconnectez-vous si nécessaire.

@@ -213,25 +213,22 @@ async function initialiserDashboard() {
     greeting.textContent = `Bonjour ${profile.prenom || 'et bienvenue'}`;
     roleElement.textContent = profile.role === 'admin' ? 'Administrateur' : 'Agent';
 
-    const [statsResult, activitiesResult] = await Promise.allSettled([
-      getDashboardStats(profile.role),
-      getRecentActivities(),
-    ]);
-
-    if (statsResult.status === 'fulfilled') {
-      afficherCartes(profile, statsResult.value);
+    try {
+      const stats = await getDashboardStats(profile.role);
+      afficherCartes(profile, stats);
       if (profile.role === 'admin') {
-        await afficherGraphique(statsResult.value.membresParCercle);
+        await afficherGraphique(stats.membresParCercle);
       }
-    } else {
-      console.error('Échec du chargement des statistiques du tableau de bord.', statsResult.reason);
+    } catch (error) {
+      console.error('Échec du chargement des statistiques du tableau de bord.', error);
       afficherErreur(dashboardError, 'Impossible de charger les statistiques. Veuillez réessayer plus tard.');
     }
 
-    if (activitiesResult.status === 'fulfilled') {
-      afficherActivites(activitiesResult.value);
-    } else {
-      console.error('Échec du chargement des dernières activités.', activitiesResult.reason);
+    try {
+      const activities = await getRecentActivities();
+      afficherActivites(activities);
+    } catch (error) {
+      console.error('Échec du chargement des dernières activités.', error);
       activityTable.hidden = true;
       afficherErreur(activityError, 'Impossible de charger les dernières activités. Veuillez réessayer plus tard.');
     }
