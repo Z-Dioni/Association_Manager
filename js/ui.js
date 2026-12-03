@@ -166,6 +166,56 @@ export function formatDateTime(value) {
   });
 }
 
+export function renderPagination(container, { page, pageSize, count, onPageChange }) {
+  if (
+    !Number.isInteger(page)
+    || page < 1
+    || !Number.isInteger(pageSize)
+    || pageSize < 1
+    || !Number.isInteger(count)
+    || count < 0
+    || typeof onPageChange !== 'function'
+  ) {
+    throw new TypeError('Paramètres de pagination invalides.');
+  }
+
+  container.replaceChildren();
+  const totalPages = Math.ceil(count / pageSize);
+  container.hidden = totalPages <= 1;
+  if (container.hidden) {
+    return;
+  }
+
+  const firstItem = ((page - 1) * pageSize) + 1;
+  const lastItem = Math.min(page * pageSize, count);
+  const summary = document.createElement('span');
+  summary.className = 'text-muted';
+  summary.textContent = `${firstItem}–${lastItem} sur ${count}`;
+
+  const controls = document.createElement('div');
+  controls.className = 'pagination__controls';
+  const previous = document.createElement('button');
+  previous.type = 'button';
+  previous.className = 'button button--small';
+  previous.textContent = 'Précédent';
+  previous.disabled = page <= 1;
+  previous.addEventListener('click', () => onPageChange(page - 1));
+
+  const current = document.createElement('span');
+  current.className = 'pagination__current';
+  current.setAttribute('aria-current', 'page');
+  current.textContent = `${page} / ${totalPages}`;
+
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'button button--small';
+  next.textContent = 'Suivant';
+  next.disabled = page >= totalPages;
+  next.addEventListener('click', () => onPageChange(page + 1));
+  controls.append(previous, current, next);
+  container.append(summary, controls);
+}
+
 export function statusLabel(category, status) {
   return STATUS_LABELS[category]?.[status] ?? String(status ?? 'Inconnu');
 }

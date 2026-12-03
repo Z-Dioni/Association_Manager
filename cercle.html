@@ -7,12 +7,165 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Détail du cercle</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <a href="./cercles.html">← Retour aux cercles</a>
+            <h1 id="cercle-nom">Détail du cercle</h1>
+            <p id="cercle-sous-titre" class="text-muted">Chargement…</p>
+          </div>
+        </div>
+        <p id="erreur-cercle" class="form-message" role="alert" hidden></p>
+
+        <section class="card circle-details" aria-labelledby="titre-informations-cercle">
+          <div class="section-heading">
+            <h2 id="titre-informations-cercle">Informations du cercle</h2>
+          </div>
+          <dl class="circle-details__list">
+            <div><dt>Code</dt><dd id="detail-code">—</dd></div>
+            <div><dt>Localité</dt><dd id="detail-localite">—</dd></div>
+            <div><dt>Adresse</dt><dd id="detail-adresse">—</dd></div>
+            <div><dt>Responsable</dt><dd id="detail-responsable">—</dd></div>
+            <div><dt>Téléphone</dt><dd id="detail-telephone">—</dd></div>
+            <div><dt>Statut</dt><dd id="detail-statut">—</dd></div>
+          </dl>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Informations du cercle">
+          <button id="onglet-membres" class="tab" type="button" role="tab"
+            aria-selected="true" aria-controls="panel-membres">Membres</button>
+          <button id="onglet-rapports" class="tab" type="button" role="tab"
+            aria-selected="false" aria-controls="panel-rapports" tabindex="-1">Rapports</button>
+          <button id="onglet-agents" class="tab" type="button" role="tab"
+            aria-selected="false" aria-controls="panel-agents" tabindex="-1">Agents affectés</button>
+        </div>
+
+        <section id="panel-membres" class="card tab-panel" role="tabpanel"
+          aria-labelledby="onglet-membres" tabindex="0">
+          <p id="erreur-membres-cercle" class="form-message" role="alert" hidden></p>
+          <div id="table-membres-cercle" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Code membre</th>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Enregistré le</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-membres-cercle"></tbody>
+            </table>
+          </div>
+          <div id="membres-cercle-vides" class="empty-state" hidden>
+            <h3>Aucun membre dans ce cercle</h3>
+            <p>Les membres associés à ce cercle apparaîtront ici.</p>
+          </div>
+          <nav id="pagination-membres-cercle" class="pagination"
+            aria-label="Pagination des membres" hidden></nav>
+        </section>
+
+        <section id="panel-rapports" class="card tab-panel" role="tabpanel"
+          aria-labelledby="onglet-rapports" tabindex="0" hidden>
+          <p id="erreur-rapports-cercle" class="form-message" role="alert" hidden></p>
+          <div id="table-rapports-cercle" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Référence</th>
+                  <th scope="col">Titre</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Date d’activité</th>
+                  <th scope="col">Statut</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-rapports-cercle"></tbody>
+            </table>
+          </div>
+          <div id="rapports-cercle-vides" class="empty-state" hidden>
+            <h3>Aucun rapport dans ce cercle</h3>
+            <p>Les rapports associés à ce cercle apparaîtront ici.</p>
+          </div>
+          <nav id="pagination-rapports-cercle" class="pagination"
+            aria-label="Pagination des rapports" hidden></nav>
+        </section>
+
+        <section id="panel-agents" class="card tab-panel" role="tabpanel"
+          aria-labelledby="onglet-agents" tabindex="0" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Agents affectés</h2>
+              <p class="text-muted">Les agents peuvent être affectés ou déplacés vers ce cercle.</p>
+            </div>
+            <button id="ouvrir-affectation" class="button button--primary no-print" type="button">
+              Affecter un agent
+            </button>
+          </div>
+          <p id="erreur-agents-cercle" class="form-message" role="alert" hidden></p>
+          <div id="table-agents-cercle" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nom</th>
+                  <th scope="col">E-mail</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col">Statut</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-agents-cercle"></tbody>
+            </table>
+          </div>
+          <div id="agents-cercle-vides" class="empty-state" hidden>
+            <h3>Aucun agent affecté</h3>
+            <p>Affectez un agent existant à ce cercle pour lui donner accès à son espace.</p>
+          </div>
+          <nav id="pagination-agents-cercle" class="pagination"
+            aria-label="Pagination des agents affectés" hidden></nav>
+        </section>
+      </main>
     </div>
+
+    <dialog id="modal-affectation" aria-labelledby="titre-modal-affectation">
+      <div class="modal__header">
+        <h2 id="titre-modal-affectation">Affecter un agent</h2>
+      </div>
+      <div class="modal__body stack">
+        <p id="erreur-affectation" class="form-message" role="alert" hidden></p>
+        <p id="chargement-agents" class="text-muted" role="status" hidden>Recherche des agents…</p>
+        <div class="form-field">
+          <label for="recherche-agents">Rechercher un agent</label>
+          <input id="recherche-agents" type="search" placeholder="Nom ou adresse e-mail" autocomplete="off">
+        </div>
+        <div id="table-agents-a-affecter" class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th scope="col">Agent</th>
+                <th scope="col">Cercle actuel</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="lignes-agents-a-affecter"></tbody>
+          </table>
+        </div>
+        <div id="agents-a-affecter-vides" class="empty-state" hidden>
+          <h3>Aucun agent trouvé</h3>
+          <p>Essayez une autre recherche.</p>
+        </div>
+        <nav id="pagination-agents-a-affecter" class="pagination"
+          aria-label="Pagination des agents à affecter" hidden></nav>
+      </div>
+      <div class="modal__footer">
+        <button id="fermer-affectation" class="button" type="button">Fermer</button>
+      </div>
+    </dialog>
+
     <script type="module" src="./js/pages/cercle.js"></script>
   </body>
 </html>

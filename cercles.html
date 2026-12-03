@@ -7,12 +7,124 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Cercles</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="text-muted">Administration</p>
+            <h1>Cercles</h1>
+            <p>Consultez et gérez les cercles de l’association.</p>
+          </div>
+          <button id="ajouter-cercle" class="button button--primary no-print" type="button">
+            Ajouter un cercle
+          </button>
+        </div>
+
+        <p id="erreur-liste" class="form-message" role="alert" hidden></p>
+
+        <form id="filtres-cercles" class="filter-bar" role="search">
+          <div class="form-field">
+            <label for="recherche-cercles">Rechercher un cercle</label>
+            <input id="recherche-cercles" name="recherche" type="search"
+              placeholder="Nom, code ou localité" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="filtre-statut">Statut</label>
+            <select id="filtre-statut" name="statut">
+              <option value="">Tous les statuts</option>
+              <option value="actif">Actif</option>
+              <option value="inactif">Inactif</option>
+            </select>
+          </div>
+          <div class="filter-bar__actions">
+            <button class="button button--primary" type="submit">Rechercher</button>
+            <button id="effacer-filtres" class="button" type="reset">Effacer</button>
+          </div>
+        </form>
+
+        <section class="table-section circles-table-section" aria-label="Liste des cercles">
+          <div id="cercles-vides" class="empty-state" hidden>
+            <span class="empty-state__icon" aria-hidden="true">⌕</span>
+            <h2>Aucun cercle trouvé</h2>
+            <p>Modifiez les filtres ou créez un nouveau cercle.</p>
+          </div>
+          <div id="table-cercles" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Localité</th>
+                  <th scope="col">Responsable</th>
+                  <th scope="col">Membres</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-cercles"></tbody>
+            </table>
+          </div>
+          <nav id="pagination-cercles" class="pagination" aria-label="Pagination des cercles" hidden></nav>
+        </section>
+      </main>
     </div>
+
+    <dialog id="modal-cercle" aria-labelledby="titre-modal-cercle">
+      <div class="modal__header">
+        <h2 id="titre-modal-cercle">Ajouter un cercle</h2>
+      </div>
+      <form id="form-cercle">
+        <div class="modal__body stack">
+          <p id="erreur-formulaire-cercle" class="form-message" role="alert" hidden></p>
+          <input id="cercle-id" name="id" type="hidden">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="cercle-nom">Nom <span aria-hidden="true">*</span></label>
+              <input id="cercle-nom" name="nom" type="text" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="cercle-code">Code <span aria-hidden="true">*</span></label>
+              <input id="cercle-code" name="code" type="text" maxlength="32" required>
+              <p class="form-hint">Le code doit être unique.</p>
+            </div>
+            <div class="form-field">
+              <label for="cercle-localite">Localité</label>
+              <input id="cercle-localite" name="localite" type="text" maxlength="120">
+            </div>
+            <div class="form-field">
+              <label for="cercle-statut">Statut</label>
+              <select id="cercle-statut" name="statut" required>
+                <option value="actif">Actif</option>
+                <option value="inactif">Inactif</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cercle-adresse">Adresse</label>
+              <textarea id="cercle-adresse" name="adresse" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="responsable-nom">Nom du responsable</label>
+              <input id="responsable-nom" name="responsable_nom" type="text" maxlength="160">
+            </div>
+            <div class="form-field">
+              <label for="responsable-telephone">Téléphone du responsable</label>
+              <input id="responsable-telephone" name="responsable_telephone" type="tel" maxlength="40">
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button id="annuler-cercle" class="button" type="button">Annuler</button>
+          <button id="enregistrer-cercle" class="button button--primary" type="submit">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="./js/pages/cercles.js"></script>
   </body>
 </html>

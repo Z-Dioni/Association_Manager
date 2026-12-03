@@ -34,6 +34,13 @@ L’admin utilise aussi `nombre_cercles`, `rapports_recus`, `rapports_valides` e
 l’agent utilise `rapports_transmis`. Les données restent filtrées par la RLS ;
 aucun filtre de cercle n’est ajouté côté client.
 
+## Gestion des cercles
+
+Les pages `cercles.html` et `cercle.html` sont réservées aux administrateurs.
+Elles permettent de rechercher et filtrer les cercles, modifier leurs
+informations ou leur statut, consulter les membres et rapports associés, et
+affecter un agent existant à un cercle.
+
 ## Lancement en local
 
 - Avec VS Code, ouvrez le dossier avec l'extension **Live Server**, puis lancez
