@@ -1,0 +1,134 @@
+@page {
+  size: A4;
+  margin: 16mm 15mm;
+}
+
+@media print {
+  html,
+  body {
+    min-width: 0;
+    color: #172635;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .app-sidebar,
+  .sidebar-backdrop,
+  .app-header,
+  .toast-container,
+  .app-loader,
+  button,
+  .button,
+  .no-print,
+  .pagination,
+  .filter-bar {
+    display: none !important;
+  }
+
+  [data-app-layout] {
+    display: block !important;
+    min-height: 0;
+  }
+
+  main,
+  .page-content {
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+  }
+
+  .print-document {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  h1 {
+    margin-bottom: 5mm;
+    font-size: 20pt;
+  }
+
+  h2 {
+    margin-top: 7mm;
+    font-size: 14pt;
+  }
+
+  h3 {
+    font-size: 11pt;
+  }
+
+  .card,
+  .stat-card,
+  .table-section,
+  .print-keep-together {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .responsive-table {
+    display: table !important;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .responsive-table thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+  }
+
+  .responsive-table tbody {
+    display: table-row-group;
+    padding: 0;
+  }
+
+  .responsive-table tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+  }
+
+  .responsive-table th,
+  .responsive-table td {
+    display: table-cell;
+    padding: 2.5mm 2mm;
+    border: 1px solid #b8c5d0;
+    overflow-wrap: anywhere;
+  }
+
+  .responsive-table td::before {
+    content: none !important;
+  }
+
+  .responsive-table th {
+    color: #172635;
+    background: #edf1f4 !important;
+    print-color-adjust: exact;
+  }
+
+  .status-badge {
+    color: #172635;
+    background: #fff;
+    border-color: #687786;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
