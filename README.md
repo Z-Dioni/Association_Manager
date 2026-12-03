@@ -47,12 +47,29 @@ La page `utilisateurs.html` est réservée aux administrateurs. Elle permet de
 rechercher, filtrer et modifier les comptes, d’affecter un cercle, et d’envoyer
 un lien de réinitialisation du mot de passe. La création d’un agent appelle
 l’Edge Function `creer-agent` avec `email`, `nom`, `prenom`, `telephone` et
-`cercle_id`. Si cette fonction renvoie une erreur HTTP 404, la page guide
+`cercle_id`, ainsi que `mot_de_passe_temporaire` (8 caractères minimum).
+La fonction vérifie le JWT et le profil administrateur, puis utilise la clé
+`SUPABASE_SERVICE_ROLE_KEY` uniquement côté Edge Function. Si cette fonction
+renvoie une erreur HTTP 404, la page guide
 l’administrateur pour créer le compte dans Supabase Authentication avant de
 revenir ici pour l’activer et l’affecter à un cercle. La création attend une
 réponse JSON `{ user: ... }` de la fonction.
 La date de création n’est pas fournie par le schéma documenté de
 `utilisateurs` ; la liste affiche donc « Non disponible » pour cette colonne.
+
+Pour déployer la fonction, connectez le CLI au projet et autorisez les origines
+de votre site (adaptez l’URL de production et les ports Live Server utilisés) :
+
+```sh
+supabase login
+supabase link --project-ref VOTRE_PROJECT_REF
+supabase secrets set ALLOWED_ORIGINS="https://votre-site.vercel.app,http://localhost:5500,http://127.0.0.1:5500"
+supabase functions deploy creer-agent
+```
+
+Le runtime Supabase fournit `SUPABASE_URL`, `SUPABASE_ANON_KEY` et
+`SUPABASE_SERVICE_ROLE_KEY` à la fonction. Ne copiez jamais la clé service role
+dans les fichiers frontend ni dans le dépôt.
 
 ## Gestion des membres
 

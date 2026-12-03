@@ -113,6 +113,12 @@
               <input id="utilisateur-email" name="email" type="email" maxlength="254"
                 autocomplete="email" required>
             </div>
+            <div id="champ-mot-de-passe-temporaire" class="form-field">
+              <label for="mot-de-passe-temporaire">Mot de passe temporaire <span aria-hidden="true">*</span></label>
+              <input id="mot-de-passe-temporaire" name="mot_de_passe_temporaire" type="password"
+                minlength="8" autocomplete="new-password" required>
+              <p class="form-hint">8 caractères minimum. Transmettez-le à l’agent par un canal sécurisé.</p>
+            </div>
             <div id="champ-email-edition" class="form-field" hidden>
               <label for="utilisateur-email-lecture">E-mail</label>
               <input id="utilisateur-email-lecture" type="email" readonly>

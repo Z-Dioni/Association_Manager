@@ -161,12 +161,18 @@ export async function creerAgent(agent) {
   const prenom = String(agent?.prenom ?? '').trim();
   const telephone = String(agent?.telephone ?? '').trim();
   const cercleId = String(agent?.cercle_id ?? '').trim();
+  const temporaryPassword = typeof agent?.mot_de_passe_temporaire === 'string'
+    ? agent.mot_de_passe_temporaire
+    : '';
 
-  if (!email || !nom || !prenom || !cercleId) {
-    throw new TypeError('L’e-mail, le nom, le prénom et le cercle sont obligatoires.');
+  if (!email || !nom || !prenom || !cercleId || !temporaryPassword) {
+    throw new TypeError('L’e-mail, le nom, le prénom, le cercle et le mot de passe temporaire sont obligatoires.');
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new TypeError('L’adresse e-mail n’est pas valide.');
+  }
+  if (temporaryPassword.length < 8) {
+    throw new TypeError('Le mot de passe temporaire doit contenir au moins 8 caractères.');
   }
 
   const { data, error } = await supabase.functions.invoke('creer-agent', {
@@ -176,6 +182,7 @@ export async function creerAgent(agent) {
       prenom,
       telephone: telephone || null,
       cercle_id: cercleId,
+      mot_de_passe_temporaire: temporaryPassword,
     },
   });
   if (error) {
@@ -183,6 +190,16 @@ export async function creerAgent(agent) {
       const missingFunctionError = new Error('La fonction de création des agents n’est pas déployée.');
       missingFunctionError.code = 'AGENT_FUNCTION_NOT_DEPLOYED';
       throw missingFunctionError;
+    }
+    const status = Number(error?.context?.status ?? error?.status);
+    if (status === 400 || status === 403 || status === 409) {
+      const functionError = new Error('La fonction a refusé la demande de création.');
+      functionError.code = {
+        400: 'AGENT_FUNCTION_INVALID_INPUT',
+        403: 'AGENT_FUNCTION_FORBIDDEN',
+        409: 'AGENT_EMAIL_ALREADY_EXISTS',
+      }[status];
+      throw functionError;
     }
     throw error;
   }

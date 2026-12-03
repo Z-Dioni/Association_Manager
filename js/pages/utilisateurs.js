@@ -32,6 +32,7 @@ const circleFilter = document.querySelector('#filtre-cercle-utilisateurs');
 const circleInput = document.querySelector('#utilisateur-cercle');
 const roleInput = document.querySelector('#utilisateur-role');
 const statusInput = document.querySelector('#utilisateur-statut');
+const temporaryPasswordInput = document.querySelector('#mot-de-passe-temporaire');
 const submitButton = document.querySelector('#enregistrer-utilisateur');
 const guideElement = document.querySelector('#guide-agent-manuel');
 
@@ -196,10 +197,12 @@ function openUserForm(user = null) {
     ? 'Modifier l’utilisateur'
     : 'Créer un agent';
   document.querySelector('#champ-email-creation').hidden = isEditing;
+  document.querySelector('#champ-mot-de-passe-temporaire').hidden = isEditing;
   document.querySelector('#champ-email-edition').hidden = !isEditing;
   document.querySelector('#champs-role-statut').hidden = !isEditing;
   document.querySelector('#aide-desactivation-admin').hidden = !ownAccount;
   document.querySelector('#utilisateur-email').required = !isEditing;
+  temporaryPasswordInput.required = !isEditing;
   circleInput.required = !isEditing;
   document.querySelector('#cercle-obligatoire').hidden = isEditing;
   submitButton.textContent = isEditing ? 'Enregistrer' : 'Créer l’agent';
@@ -265,6 +268,15 @@ function messageErreurEnregistrement(error) {
   if (error?.code === 'AGENT_CREATION_FAILED') {
     return 'La fonction de création n’a pas pu créer cet agent. Vérifiez les informations et réessayez.';
   }
+  if (error?.code === 'AGENT_EMAIL_ALREADY_EXISTS') {
+    return 'Cette adresse e-mail est déjà utilisée.';
+  }
+  if (error?.code === 'AGENT_FUNCTION_INVALID_INPUT') {
+    return 'Les informations fournies ne sont pas valides. Vérifiez le mot de passe temporaire et le cercle.';
+  }
+  if (error?.code === 'AGENT_FUNCTION_FORBIDDEN') {
+    return 'Votre compte ne dispose plus des droits nécessaires pour créer un agent.';
+  }
   return 'Impossible d’enregistrer l’utilisateur. Vérifiez les informations et réessayez.';
 }
 
@@ -307,6 +319,7 @@ form.addEventListener('submit', async (event) => {
         prenom: document.querySelector('#utilisateur-prenom').value,
         telephone: document.querySelector('#utilisateur-telephone').value,
         cercle_id: circleInput.value,
+        mot_de_passe_temporaire: temporaryPasswordInput.value,
       });
       toast('success', 'La demande de création de l’agent a été envoyée.');
     }
@@ -318,11 +331,17 @@ form.addEventListener('submit', async (event) => {
     formError.textContent = messageErreurEnregistrement(error);
     formError.hidden = false;
   } finally {
+    if (!isEditing) {
+      temporaryPasswordInput.value = '';
+    }
     submitButton.disabled = false;
     submitButton.textContent = isEditing ? 'Enregistrer' : 'Créer l’agent';
   }
 });
 
+modal.addEventListener('close', () => {
+  temporaryPasswordInput.value = '';
+});
 document.querySelector('#ajouter-agent').addEventListener('click', () => openUserForm());
 document.querySelector('#annuler-utilisateur').addEventListener('click', () => modal.close());
 document.querySelector('#filtres-utilisateurs').addEventListener('submit', (event) => {
