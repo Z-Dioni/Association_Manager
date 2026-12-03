@@ -17,6 +17,13 @@ La clé `service_role` ne doit jamais être utilisée dans le navigateur ou
 commise dans le dépôt. Le client Supabase est créé une seule fois dans
 `js/supabaseClient.js` et conserve la session dans le navigateur.
 
+Dans Supabase, activez l'authentification par e-mail et mot de passe. Dans
+**Authentication → URL Configuration**, définissez la Site URL et ajoutez aux
+Redirect URLs l'adresse absolue de `reinitialiser-mot-de-passe.html` pour le
+serveur local et le domaine de production. La session est stockée par le client
+Supabase ; l'application n'enregistre pas d'autres données sensibles dans
+`localStorage`.
+
 ## Lancement en local
 
 - Avec VS Code, ouvrez le dossier avec l'extension **Live Server**, puis lancez
@@ -30,8 +37,8 @@ commise dans le dépôt. Le client Supabase est créé une seule fois dans
   Ouvrez ensuite l'URL locale indiquée par `serve` (généralement
   `http://localhost:3000`).
 
-Les pages métier ne sont pas encore implémentées ; le dépôt contient pour
-l'instant leur structure et des écrans d'attente.
+Les pages métier ne sont pas encore implémentées ; le dépôt contient leur
+structure et des écrans d'attente.
 
 ## Déploiement sur Vercel
 

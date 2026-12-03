@@ -1,2 +1,3 @@
-// La logique des statistiques sera ajoutée ultérieurement.
-export {};
+import { initialiserPageProtegee } from './protected-page.js';
+
+initialiserPageProtegee('statistiques', ['admin']);

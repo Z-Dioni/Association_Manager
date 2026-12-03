@@ -10,9 +10,38 @@
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
-    <main id="app">
-      <h1>Association Manager</h1>
-      <p>La page de connexion sera ajoutée ultérieurement.</p>
+    <main id="app" class="auth-shell">
+      <section class="auth-card" aria-labelledby="titre-connexion">
+        <div class="auth-brand">
+          <span class="app-sidebar__brand-mark" aria-hidden="true">A</span>
+          <span>Association Manager</span>
+        </div>
+        <h1 id="titre-connexion">Connexion</h1>
+        <p class="auth-intro">Connectez-vous à votre espace association.</p>
+        <p id="message-auth" class="form-message" role="alert" aria-live="assertive" hidden></p>
+        <form id="form-connexion" class="stack" novalidate>
+          <div class="form-field">
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username" required
+              aria-describedby="message-auth">
+          </div>
+          <div class="form-field">
+            <label for="mot-de-passe">Mot de passe</label>
+            <div class="form-input-action">
+              <input id="mot-de-passe" name="password" type="password" autocomplete="current-password"
+                required aria-describedby="message-auth">
+              <button id="afficher-mot-de-passe" class="button button--small" type="button"
+                aria-pressed="false" aria-label="Afficher le mot de passe">Afficher</button>
+            </div>
+          </div>
+          <button id="bouton-connexion" class="button button--primary auth-submit" type="submit">
+            Se connecter
+          </button>
+        </form>
+        <div class="auth-links">
+          <a href="./mot-de-passe-oublie.html">Mot de passe oublié ?</a>
+        </div>
+      </section>
     </main>
     <script type="module" src="./js/pages/login.js"></script>
   </body>

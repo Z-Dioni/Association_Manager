@@ -1,2 +1,3 @@
-// La logique de la fiche cercle sera ajoutée ultérieurement.
-export {};
+import { initialiserPageProtegee } from './protected-page.js';
+
+initialiserPageProtegee('cercles', ['admin']);

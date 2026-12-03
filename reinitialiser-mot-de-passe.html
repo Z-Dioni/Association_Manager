@@ -6,12 +6,39 @@
     <title>Réinitialiser le mot de passe | Association Manager</title>
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
-    <main id="app">
-      <h1>Réinitialiser le mot de passe</h1>
-      <p>Cette page sera ajoutée ultérieurement.</p>
+    <main id="app" class="auth-shell">
+      <section class="auth-card" aria-labelledby="titre-nouveau-mot-de-passe">
+        <div class="auth-brand">
+          <span class="app-sidebar__brand-mark" aria-hidden="true">A</span>
+          <span>Association Manager</span>
+        </div>
+        <h1 id="titre-nouveau-mot-de-passe">Nouveau mot de passe</h1>
+        <p id="message-auth" class="form-message" role="status" aria-live="polite" hidden></p>
+        <form id="form-nouveau-mot-de-passe" class="stack" hidden>
+          <div class="form-field">
+            <label for="nouveau-mot-de-passe">Nouveau mot de passe</label>
+            <input id="nouveau-mot-de-passe" name="password" type="password" autocomplete="new-password"
+              minlength="8" required aria-describedby="aide-mot-de-passe">
+            <p class="form-hint" id="aide-mot-de-passe">Au moins 8 caractères.</p>
+          </div>
+          <div class="form-field">
+            <label for="confirmation-mot-de-passe">Confirmer le mot de passe</label>
+            <input id="confirmation-mot-de-passe" name="password-confirmation" type="password"
+              autocomplete="new-password" minlength="8" required>
+          </div>
+          <button id="bouton-enregistrement" class="button button--primary auth-submit" type="submit">
+            Enregistrer le mot de passe
+          </button>
+        </form>
+        <div class="auth-links">
+          <a href="./mot-de-passe-oublie.html">Demander un nouveau lien</a>
+          <a href="./index.html">Retour à la connexion</a>
+        </div>
+      </section>
     </main>
     <script type="module" src="./js/pages/reset-password.js"></script>
   </body>

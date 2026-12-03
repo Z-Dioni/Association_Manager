@@ -1,2 +1,3 @@
-// La logique du détail de rapport sera ajoutée ultérieurement.
-export {};
+import { initialiserPageProtegee } from './protected-page.js';
+
+initialiserPageProtegee('rapports', ['admin', 'agent']);

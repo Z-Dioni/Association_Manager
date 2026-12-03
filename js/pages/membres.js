@@ -1,2 +1,3 @@
-// La logique de la liste des membres sera ajoutée ultérieurement.
-export {};
+import { initialiserPageProtegee } from './protected-page.js';
+
+initialiserPageProtegee('membres', ['admin', 'agent']);
