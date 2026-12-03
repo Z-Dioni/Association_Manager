@@ -246,6 +246,22 @@ button.button--danger:hover {
   gap: var(--space-4);
 }
 
+.dashboard-panels {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.dashboard-chart {
+  position: relative;
+  min-height: 16rem;
+  height: clamp(16rem, 35vh, 23rem);
+}
+
+.dashboard-chart canvas {
+  max-width: 100%;
+}
+
 .stat-card,
 .card {
   min-width: 0;
@@ -650,6 +666,13 @@ dialog::backdrop {
   .filter-bar {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: end;
+  }
+}
+
+@media (min-width: 80rem) {
+  .dashboard-panels {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: start;
   }
 }
 

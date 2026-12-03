@@ -24,6 +24,16 @@ serveur local et le domaine de production. La session est stockée par le client
 Supabase ; l'application n'enregistre pas d'autres données sensibles dans
 `localStorage`.
 
+## Statistiques du tableau de bord
+
+La RPC `get_stats` est appelée avec `p_debut` au premier jour du mois,
+`p_fin` à la date du jour et `p_cercle: null`. Elle doit retourner un objet JSON
+avec `total_membres`, `nouveaux_membres_mois` et `rapports_en_attente`.
+L’admin utilise aussi `nombre_cercles`, `rapports_recus`, `rapports_valides` et
+`membres_par_cercle` (liste d’objets `{ cercle, nombre_membres }`), tandis que
+l’agent utilise `rapports_transmis`. Les données restent filtrées par la RLS ;
+aucun filtre de cercle n’est ajouté côté client.
+
 ## Lancement en local
 
 - Avec VS Code, ouvrez le dossier avec l'extension **Live Server**, puis lancez

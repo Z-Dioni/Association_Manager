@@ -20,6 +20,48 @@
             <p>Vous êtes connecté en tant que <strong id="role-utilisateur"></strong>.</p>
           </div>
         </div>
+        <p id="erreur-dashboard" class="form-message" role="alert" hidden></p>
+        <section id="cartes-statistiques" class="stats-grid" aria-label="Statistiques du tableau de bord" hidden></section>
+        <div class="dashboard-panels">
+          <section id="panneau-graphique" class="card" aria-labelledby="titre-graphique" hidden>
+            <div class="section-heading">
+              <h2 id="titre-graphique">Membres par cercle</h2>
+            </div>
+            <div class="dashboard-chart">
+              <canvas id="graphique-membres" role="img" aria-label="Graphique en barres du nombre de membres par cercle"></canvas>
+            </div>
+            <div id="graphique-vide" class="empty-state" hidden>
+              <h3>Aucune donnée à afficher</h3>
+              <p>Aucun membre n’est encore associé aux cercles.</p>
+            </div>
+            <p id="erreur-graphique" class="form-message" role="alert" hidden></p>
+          </section>
+
+          <section class="card" aria-labelledby="titre-activites">
+            <div class="section-heading">
+              <h2 id="titre-activites">Dernières opérations</h2>
+              <span class="text-muted">10 plus récentes</span>
+            </div>
+            <p id="erreur-activites" class="form-message" role="alert" hidden></p>
+            <div id="table-activites" class="table-wrap">
+              <table class="responsive-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Opération</th>
+                    <th scope="col">Détails</th>
+                    <th scope="col">Utilisateur</th>
+                  </tr>
+                </thead>
+                <tbody id="lignes-activites"></tbody>
+              </table>
+            </div>
+            <div id="activites-vides" class="empty-state" hidden>
+              <h3>Aucune activité récente</h3>
+              <p>Les dernières opérations apparaîtront ici.</p>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
     <script type="module" src="./js/pages/dashboard.js"></script>
