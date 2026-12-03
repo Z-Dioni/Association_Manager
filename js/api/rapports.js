@@ -216,6 +216,48 @@ export async function listRapports({
   return normaliserListe(data, count);
 }
 
+export async function listRapportsPourExport({
+  role,
+  status = '',
+  type = '',
+  fromDate = '',
+  toDate = '',
+  circleId = '',
+  onProgress,
+} = {}) {
+  if (onProgress !== undefined && typeof onProgress !== 'function') {
+    throw new TypeError('Le suivi de progression de l’export est invalide.');
+  }
+  const options = { role, status, type, fromDate, toDate, circleId };
+  validerFiltres(options);
+
+  const pageSize = 1000;
+  const reports = [];
+  let page = 1;
+  let count = 0;
+  do {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
+    const { data, error, count: total } = await requeteListe(options)
+      .order('date_redaction', { ascending: false, nullsFirst: false })
+      .range(from, to);
+    if (error) {
+      throw error;
+    }
+
+    const result = normaliserListe(data, total);
+    count = result.count;
+    reports.push(...result.data);
+    onProgress?.(reports.length, count);
+    if (!result.data.length && reports.length < count) {
+      throw new Error('L’export a été interrompu car Supabase n’a retourné aucun résultat pour une page attendue.');
+    }
+    page += 1;
+  } while (reports.length < count);
+
+  return reports;
+}
+
 export async function listCerclesPourRapports() {
   const { data, error } = await supabase
     .from('cercles')

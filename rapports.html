@@ -19,9 +19,12 @@
             <h1>Rapports</h1>
             <p id="description-rapports">Consultez et suivez les rapports de votre espace.</p>
           </div>
-          <a id="nouveau-rapport" class="button button--primary no-print" href="./rapport-form.html" hidden>
-            Nouveau rapport
-          </a>
+          <div class="page-actions no-print">
+            <a id="nouveau-rapport" class="button button--primary" href="./rapport-form.html" hidden>
+              Nouveau rapport
+            </a>
+            <button id="exporter-rapports-excel" class="button" type="button">Exporter Excel</button>
+          </div>
         </div>
 
         <p id="message-retour-rapports" class="form-message" role="alert" hidden></p>
@@ -92,6 +95,7 @@
         </section>
       </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <script type="module" src="./js/pages/rapports.js"></script>
   </body>
 </html>

@@ -109,8 +109,16 @@ export async function listMembres({ page = 1, pageSize = PAGE_SIZE, search = '',
   return { data: membres, count: result.count };
 }
 
-export async function listMembresPourExport({ search = '', status = '', circleId = '' } = {}) {
-  const pageSize = 500;
+export async function listMembresPourExport({
+  search = '',
+  status = '',
+  circleId = '',
+  onProgress,
+} = {}) {
+  if (onProgress !== undefined && typeof onProgress !== 'function') {
+    throw new TypeError('Le suivi de progression de l’export est invalide.');
+  }
+  const pageSize = 1000;
   const membres = [];
   let page = 1;
   let count = 0;
@@ -125,6 +133,7 @@ export async function listMembresPourExport({ search = '', status = '', circleId
     const result = normaliserListe(data, total, 'membres à exporter');
     count = result.count;
     membres.push(...result.data);
+    onProgress?.(membres.length, count);
     if (!result.data.length && membres.length < count) {
       throw new Error('L’export a été interrompu car Supabase n’a retourné aucun résultat pour une page attendue.');
     }

@@ -2,11 +2,13 @@ import {
   estErreurAccesRapport,
   listCerclesPourRapports,
   listRapports,
+  listRapportsPourExport,
   PAGE_SIZE,
   supprimerBrouillonRapport,
   TYPE_RAPPORTS,
 } from '../api/rapports.js';
 import { initialiserPageProtegee } from './protected-page.js';
+import { exportRapportsExcel } from '../export.js';
 import {
   confirmDialog,
   formatDate,
@@ -32,6 +34,8 @@ const emptyMessage = document.querySelector('#message-rapports-vides');
 const paginationElement = document.querySelector('#pagination-rapports');
 const newReportLink = document.querySelector('#nouveau-rapport');
 const circleHeader = document.querySelector('#entete-cercle-rapport');
+const exportButton = document.querySelector('#exporter-rapports-excel');
+exportButton.disabled = true;
 
 let profile;
 let currentPage = 1;
@@ -214,6 +218,34 @@ async function supprimerBrouillon(report, button) {
   }
 }
 
+async function exporterRapports(button) {
+  button.disabled = true;
+  showLoader('Préparation de l’export Excel…');
+  try {
+    const reports = await listRapportsPourExport({
+      ...optionsListe(),
+      onProgress: (loaded, total) => {
+        showLoader(`Chargement des rapports à exporter… ${loaded} / ${total}`);
+      },
+    });
+    if (!reports.length) {
+      toast('warning', 'Aucun rapport ne correspond aux filtres à exporter.');
+      return;
+    }
+    showLoader('Génération du fichier Excel…');
+    exportRapportsExcel(reports);
+    toast('success', `Export Excel prêt (${reports.length} rapport(s)).`);
+  } catch (error) {
+    console.error('Échec de l’export des rapports.', error);
+    toast('error', error instanceof Error && error.message.startsWith('L’export')
+      ? error.message
+      : 'Impossible de préparer l’export. Veuillez réessayer.');
+  } finally {
+    button.disabled = false;
+    hideLoader();
+  }
+}
+
 function afficherMessageRetour() {
   const params = new URLSearchParams(window.location.search);
   if (params.get('erreur') === 'acces-refuse') {
@@ -249,6 +281,8 @@ document.querySelector('#filtres-rapports').addEventListener('reset', () => {
   });
 });
 
+exportButton.addEventListener('click', () => exporterRapports(exportButton));
+
 async function initialiserPage() {
   showLoader('Vérification des accès…');
   try {
@@ -256,6 +290,7 @@ async function initialiserPage() {
     if (!profile) {
       return;
     }
+    exportButton.disabled = false;
     afficherMessageRetour();
     if (profile.role === 'admin') {
       document.querySelector('#contexte-rapports').textContent = 'Administration';

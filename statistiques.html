@@ -7,12 +7,89 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Statistiques</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="text-muted">Administration</p>
+            <h1>Statistiques</h1>
+            <p>Analysez les effectifs et les rapports sur une période donnée.</p>
+          </div>
+          <button id="exporter-statistiques-pdf" class="button button--primary no-print" type="button">
+            Exporter les statistiques en PDF
+          </button>
+        </div>
+
+        <p id="erreur-statistiques" class="form-message" role="alert" hidden></p>
+        <form id="filtres-statistiques" class="filter-bar no-print" role="search">
+          <div class="form-field">
+            <label for="statistiques-debut">Date de début</label>
+            <input id="statistiques-debut" name="debut" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="statistiques-fin">Date de fin</label>
+            <input id="statistiques-fin" name="fin" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="statistiques-cercle">Cercle</label>
+            <select id="statistiques-cercle" name="cercle_id">
+              <option value="">Tous les cercles</option>
+            </select>
+          </div>
+          <div class="filter-bar__actions">
+            <button class="button button--primary" type="submit">Appliquer les filtres</button>
+          </div>
+        </form>
+
+        <section id="cartes-statistiques" class="stats-grid" aria-label="Chiffres clés" hidden></section>
+        <p id="erreur-graphiques" class="form-message" role="alert" hidden></p>
+
+        <section class="dashboard-panels" aria-label="Répartitions statistiques">
+          <article class="card">
+            <h2>Membres par cercle</h2>
+            <p id="vide-membres-cercle" class="text-muted" hidden>Aucune donnée pour cette période.</p>
+            <div class="dashboard-chart">
+              <canvas id="graphique-membres-cercle" role="img" aria-label="Graphique des membres par cercle"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Membres par sexe</h2>
+            <p id="vide-membres-sexe" class="text-muted" hidden>Aucune donnée pour cette période.</p>
+            <div class="dashboard-chart">
+              <canvas id="graphique-membres-sexe" role="img" aria-label="Graphique des membres par sexe"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Membres par tranche d’âge</h2>
+            <p id="vide-membres-age" class="text-muted" hidden>Aucune donnée pour cette période.</p>
+            <div class="dashboard-chart">
+              <canvas id="graphique-membres-age" role="img" aria-label="Graphique des membres par tranche d’âge"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Rapports par cercle</h2>
+            <p id="vide-rapports-cercle" class="text-muted" hidden>Aucune donnée pour cette période.</p>
+            <div class="dashboard-chart">
+              <canvas id="graphique-rapports-cercle" role="img" aria-label="Graphique des rapports par cercle"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Rapports validés et rejetés</h2>
+            <p id="vide-rapports-statut" class="text-muted" hidden>Aucun rapport traité pour cette période.</p>
+            <div class="dashboard-chart">
+              <canvas id="graphique-rapports-statut" role="img" aria-label="Graphique des rapports validés et rejetés"></canvas>
+            </div>
+          </article>
+        </section>
+      </main>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
     <script type="module" src="./js/pages/statistiques.js"></script>
   </body>
 </html>

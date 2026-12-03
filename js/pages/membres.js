@@ -7,7 +7,7 @@ import {
   PAGE_SIZE,
 } from '../api/membres.js';
 import { initialiserPageProtegee } from './protected-page.js';
-import { exporterMembresExcel, exporterMembresPdf } from '../export.js';
+import { exportMembresExcel, exportMembresPDF } from '../export.js';
 import {
   confirmDialog,
   hideLoader,
@@ -219,15 +219,21 @@ async function exporter(format, button) {
   button.disabled = true;
   showLoader(`Préparation de l’export ${format.toUpperCase()}…`);
   try {
-    const membres = await listMembresPourExport(optionsFiltres());
+    const membres = await listMembresPourExport({
+      ...optionsFiltres(),
+      onProgress: (loaded, total) => {
+        showLoader(`Chargement des membres à exporter… ${loaded} / ${total}`);
+      },
+    });
     if (!membres.length) {
       toast('warning', 'Aucun membre ne correspond aux filtres à exporter.');
       return;
     }
+    showLoader(`Génération du fichier ${format.toUpperCase()}…`);
     if (format === 'pdf') {
-      exporterMembresPdf(membres);
+      exportMembresPDF(membres, 'Liste des membres');
     } else {
-      exporterMembresExcel(membres);
+      exportMembresExcel(membres);
     }
     toast('success', `Export ${format.toUpperCase()} prêt (${membres.length} membre(s)).`);
   } catch (error) {

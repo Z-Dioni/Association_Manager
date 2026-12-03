@@ -34,6 +34,18 @@ L’admin utilise aussi `nombre_cercles`, `rapports_recus`, `rapports_valides` e
 l’agent utilise `rapports_transmis`. Les données restent filtrées par la RLS ;
 aucun filtre de cercle n’est ajouté côté client.
 
+La page `statistiques.html` appelle la même RPC avec la période et le cercle
+choisis. Elle attend aussi `nouveaux_membres_periode`, `membres_par_sexe`
+(éléments `{ sexe, nombre_membres }`), `membres_par_tranche_age` (éléments
+`{ tranche_age, nombre_membres }`), `rapports_par_cercle` (éléments
+`{ cercle, nombre_rapports }`) et `rapports_rejetes`, en plus de
+`rapports_valides`. Toute clé manquante ou valeur invalide est signalée à
+l’écran plutôt que remplacée par un zéro.
+
+Les exports des membres et rapports reprennent les filtres courants et chargent
+toutes les lignes par lots de 1 000 avec `.range()`. Le chargement indique la
+progression avant de générer les fichiers Excel ou PDF datés.
+
 ## Gestion des cercles
 
 Les pages `cercles.html` et `cercle.html` sont réservées aux administrateurs.
