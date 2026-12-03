@@ -450,6 +450,33 @@ dialog {
   box-shadow: var(--shadow-md);
 }
 
+.historique-dialog {
+  width: min(54rem, calc(100vw - 2rem));
+}
+
+.historique-details__section + .historique-details__section {
+  margin-top: var(--space-4);
+}
+
+.historique-details__section h3 {
+  margin-bottom: var(--space-2);
+}
+
+.historique-details__json {
+  max-height: 34vh;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  color: var(--color-text);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 dialog::backdrop {
   background: rgb(17 31 43 / 52%);
   backdrop-filter: blur(2px);

@@ -7,12 +7,112 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Historique</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="text-muted">Administration</p>
+            <h1>Historique des opérations</h1>
+            <p>Consultez les opérations enregistrées dans l’association.</p>
+          </div>
+        </div>
+
+        <p id="erreur-historique" class="form-message" role="alert" hidden></p>
+
+        <form id="filtres-historique" class="filter-bar" role="search">
+          <div class="form-field">
+            <label for="filtre-cercle-historique">Cercle</label>
+            <select id="filtre-cercle-historique" name="cercle_id">
+              <option value="">Tous les cercles</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-utilisateur-historique">Utilisateur</label>
+            <select id="filtre-utilisateur-historique" name="utilisateur_id">
+              <option value="">Tous les utilisateurs</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-table-historique">Table concernée</label>
+            <select id="filtre-table-historique" name="table_cible">
+              <option value="">Toutes les tables</option>
+              <option value="associations">Associations</option>
+              <option value="cercles">Cercles</option>
+              <option value="documents_membres">Documents des membres</option>
+              <option value="documents_rapports">Documents des rapports</option>
+              <option value="membres">Membres</option>
+              <option value="rapports">Rapports</option>
+              <option value="utilisateurs">Utilisateurs</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-action-historique">Action</label>
+            <select id="filtre-action-historique" name="action">
+              <option value="">Toutes les actions</option>
+              <option value="INSERT">Création</option>
+              <option value="UPDATE">Modification</option>
+              <option value="DELETE">Suppression</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-date-debut-historique">Depuis le</label>
+            <input id="filtre-date-debut-historique" name="date_debut" type="date">
+          </div>
+          <div class="form-field">
+            <label for="filtre-date-fin-historique">Jusqu’au</label>
+            <input id="filtre-date-fin-historique" name="date_fin" type="date">
+          </div>
+          <div class="filter-bar__actions">
+            <button class="button button--primary" type="submit">Appliquer les filtres</button>
+            <button id="effacer-filtres-historique" class="button" type="reset">Effacer</button>
+          </div>
+        </form>
+
+        <section class="table-section" aria-label="Opérations enregistrées">
+          <div id="historique-vide" class="empty-state" hidden>
+            <span class="empty-state__icon" aria-hidden="true">⌕</span>
+            <h2>Aucune opération trouvée</h2>
+            <p>Modifiez les filtres ou réessayez plus tard.</p>
+          </div>
+          <div id="table-historique" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Opération</th>
+                  <th scope="col">Utilisateur</th>
+                  <th scope="col">Cercle</th>
+                  <th scope="col">Table</th>
+                  <th scope="col">Détails</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-historique"></tbody>
+            </table>
+          </div>
+          <nav id="pagination-historique" class="pagination"
+            aria-label="Pagination de l’historique" hidden></nav>
+        </section>
+      </main>
     </div>
+
+    <dialog id="modal-details-historique" class="historique-dialog"
+      aria-labelledby="titre-details-historique">
+      <div class="modal__header">
+        <h2 id="titre-details-historique">Détails de l’opération</h2>
+        <p id="resume-details-historique" class="text-muted"></p>
+      </div>
+      <div id="contenu-details-historique" class="modal__body historique-details"></div>
+      <div class="modal__footer">
+        <button id="fermer-details-historique" class="button button--primary" type="button">
+          Fermer
+        </button>
+      </div>
+    </dialog>
+
     <script type="module" src="./js/pages/historique.js"></script>
   </body>
 </html>

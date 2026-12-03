@@ -46,6 +46,15 @@ Les exports des membres et rapports reprennent les filtres courants et chargent
 toutes les lignes par lots de 1 000 avec `.range()`. Le chargement indique la
 progression avant de générer les fichiers Excel ou PDF datés.
 
+## Historique des opérations
+
+La page `historique.html` est réservée aux administrateurs et affiche les
+opérations de la table en lecture seule, par pages de 50, avec filtres par
+cercle, utilisateur, table, action et période. Les listes de cercles et
+d’utilisateurs sont chargées une fois par session de page et conservées en
+mémoire pour les filtres et l’affichage. Les détails avant/après sont affichés
+en JSON texte, sans interprétation HTML.
+
 ## Gestion des cercles
 
 Les pages `cercles.html` et `cercle.html` sont réservées aux administrateurs.
