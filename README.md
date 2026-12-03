@@ -129,16 +129,41 @@ et les mêmes validations MIME et taille (5 Mo maximum par fichier).
   Ouvrez ensuite l'URL locale indiquée par `serve` (généralement
   `http://localhost:3000`).
 
-Les autres pages métier sont prévues dans l’architecture du projet et seront
-ajoutées progressivement.
-
 ## Déploiement sur Vercel
 
-1. Importez le dépôt Git dans Vercel et gardez le framework sur **Other** (site
-   statique, sans commande de build).
-2. Laissez le répertoire de sortie vide ou définissez-le sur la racine du
-   projet.
-3. Configurez les valeurs Supabase dans `js/config.js`, puis déployez.
+1. Poussez le dépôt sur GitHub, puis dans Vercel choisissez **Add New… →
+   Project** et **Import** le dépôt.
+2. Sélectionnez **Framework Preset: Other**. Laissez la commande de build et
+   la commande d’installation vides ; il s’agit d’un site statique sans build.
+   Utilisez la racine du dépôt comme répertoire de sortie.
+3. Avant de publier, configurez l’URL Supabase et la clé publique `anon` dans
+   `js/config.js`. Cette clé est publique par conception ; la sécurité des
+   données dépend de la RLS. N’ajoutez jamais la clé `service_role` au frontend.
+4. Déployez le projet et notez son URL de production, par exemple
+   `https://votre-projet.vercel.app`.
+5. Dans Supabase **Authentication → URL Configuration**, définissez la **Site
+   URL** sur l’URL de production. Ajoutez aux **Redirect URLs** l’URL absolue
+   `https://votre-projet.vercel.app/reinitialiser-mot-de-passe.html`. Ajoutez
+   également les URL locales utilisées pour le développement si nécessaire.
+6. Vérifiez que l’Edge Function `creer-agent` est déployée et que son secret
+   `ALLOWED_ORIGINS` contient l’origine exacte de production. Configurez ce
+   secret côté Supabase, jamais dans les fichiers frontend.
+7. Après chaque mise à jour, vérifiez l’URL de production et suivez la liste
+   de contrôle de [TESTS.md](./TESTS.md).
 
 `vercel.json` désactive les URL propres et applique les en-têtes HTTP de
-sécurité de base.
+sécurité de base. Avant la mise en production, vérifiez également :
+
+- [ ] `js/config.js` contient la bonne URL Supabase et uniquement la clé `anon`.
+- [ ] Aucune donnée ni compte de test ne se trouve dans le projet de production.
+- [ ] RLS et politiques Storage sont activées et vérifiées pour les deux rôles.
+- [ ] Les buckets de fichiers sont privés.
+- [ ] Les URL de récupération de mot de passe et `ALLOWED_ORIGINS` correspondent
+  au domaine de production.
+- [ ] Les tests de permissions, d’uploads, d’exports, de responsive et
+  d’impression de [TESTS.md](./TESTS.md) sont passés.
+- [ ] Un compte administrateur et un compte agent de test ont été vérifiés ;
+  les comptes inutiles sont désactivés.
+
+Le guide des opérations courantes est dans
+[GUIDE_UTILISATION.md](./GUIDE_UTILISATION.md).
