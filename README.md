@@ -41,6 +41,19 @@ Elles permettent de rechercher et filtrer les cercles, modifier leurs
 informations ou leur statut, consulter les membres et rapports associés, et
 affecter un agent existant à un cercle.
 
+## Gestion des utilisateurs
+
+La page `utilisateurs.html` est réservée aux administrateurs. Elle permet de
+rechercher, filtrer et modifier les comptes, d’affecter un cercle, et d’envoyer
+un lien de réinitialisation du mot de passe. La création d’un agent appelle
+l’Edge Function `creer-agent` avec `email`, `nom`, `prenom`, `telephone` et
+`cercle_id`. Si cette fonction renvoie une erreur HTTP 404, la page guide
+l’administrateur pour créer le compte dans Supabase Authentication avant de
+revenir ici pour l’activer et l’affecter à un cercle. La création attend une
+réponse JSON `{ user: ... }` de la fonction.
+La date de création n’est pas fournie par le schéma documenté de
+`utilisateurs` ; la liste affiche donc « Non disponible » pour cette colonne.
+
 ## Gestion des membres
 
 Les pages `membres.html`, `membre-form.html` et `membre.html` sont disponibles

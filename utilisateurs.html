@@ -7,12 +7,166 @@
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/print.css" media="print">
   </head>
   <body>
     <div id="app" data-app-layout>
-      <main id="contenu"><h1>Utilisateurs</h1><p>Cette page sera ajoutée ultérieurement.</p></main>
+      <main id="contenu" class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="text-muted">Administration</p>
+            <h1>Utilisateurs</h1>
+            <p>Gérez les comptes administrateurs et agents de l’association.</p>
+          </div>
+          <button id="ajouter-agent" class="button button--primary no-print" type="button">
+            Créer un agent
+          </button>
+        </div>
+
+        <p id="erreur-liste-utilisateurs" class="form-message" role="alert" hidden></p>
+        <p id="erreur-cercles-utilisateurs" class="form-message form-message--info" role="status" hidden></p>
+        <p class="form-message form-message--info">
+          La date de création n’est pas disponible : le schéma actuel de la table
+          <code>utilisateurs</code> ne contient pas ce champ.
+        </p>
+
+        <form id="filtres-utilisateurs" class="filter-bar" role="search">
+          <div class="form-field">
+            <label for="recherche-utilisateurs">Rechercher un utilisateur</label>
+            <input id="recherche-utilisateurs" name="recherche" type="search"
+              placeholder="Nom, prénom, e-mail ou téléphone" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="filtre-role-utilisateurs">Rôle</label>
+            <select id="filtre-role-utilisateurs" name="role">
+              <option value="">Tous les rôles</option>
+              <option value="admin">Administrateur</option>
+              <option value="agent">Agent</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-statut-utilisateurs">Statut</label>
+            <select id="filtre-statut-utilisateurs" name="statut">
+              <option value="">Tous les statuts</option>
+              <option value="actif">Actif</option>
+              <option value="inactif">Inactif</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="filtre-cercle-utilisateurs">Cercle</label>
+            <select id="filtre-cercle-utilisateurs" name="cercle_id">
+              <option value="">Tous les cercles</option>
+            </select>
+          </div>
+          <div class="filter-bar__actions">
+            <button class="button button--primary" type="submit">Rechercher</button>
+            <button id="effacer-filtres-utilisateurs" class="button" type="reset">Effacer</button>
+          </div>
+        </form>
+
+        <section class="table-section" aria-label="Liste des utilisateurs">
+          <div id="utilisateurs-vides" class="empty-state" hidden>
+            <span class="empty-state__icon" aria-hidden="true">⌕</span>
+            <h2>Aucun utilisateur trouvé</h2>
+            <p>Modifiez les filtres ou créez un agent.</p>
+          </div>
+          <div id="table-utilisateurs" class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Prénom</th>
+                  <th scope="col">E-mail</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col">Rôle</th>
+                  <th scope="col">Cercle</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Date de création</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lignes-utilisateurs"></tbody>
+            </table>
+          </div>
+          <nav id="pagination-utilisateurs" class="pagination"
+            aria-label="Pagination des utilisateurs" hidden></nav>
+        </section>
+      </main>
     </div>
+
+    <dialog id="modal-utilisateur" aria-labelledby="titre-modal-utilisateur">
+      <div class="modal__header">
+        <h2 id="titre-modal-utilisateur">Créer un agent</h2>
+      </div>
+      <form id="form-utilisateur">
+        <div class="modal__body stack">
+          <p id="erreur-formulaire-utilisateur" class="form-message" role="alert" hidden></p>
+          <p id="guide-agent-manuel" class="form-message form-message--info" role="status" hidden>
+            Créer le compte dans Supabase &gt; Authentication &gt; Users, puis revenir ici pour
+            l’activer et l’affecter à un cercle.
+          </p>
+          <input id="utilisateur-id" name="id" type="hidden">
+          <div class="form-grid">
+            <div id="champ-email-creation" class="form-field">
+              <label for="utilisateur-email">E-mail <span aria-hidden="true">*</span></label>
+              <input id="utilisateur-email" name="email" type="email" maxlength="254"
+                autocomplete="email" required>
+            </div>
+            <div id="champ-email-edition" class="form-field" hidden>
+              <label for="utilisateur-email-lecture">E-mail</label>
+              <input id="utilisateur-email-lecture" type="email" readonly>
+              <p class="form-hint">L’adresse e-mail ne peut pas être modifiée ici.</p>
+            </div>
+            <div class="form-field">
+              <label for="utilisateur-nom">Nom <span aria-hidden="true">*</span></label>
+              <input id="utilisateur-nom" name="nom" type="text" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="utilisateur-prenom">Prénom <span aria-hidden="true">*</span></label>
+              <input id="utilisateur-prenom" name="prenom" type="text" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="utilisateur-telephone">Téléphone</label>
+              <input id="utilisateur-telephone" name="telephone" type="tel" maxlength="40">
+            </div>
+            <div class="form-field">
+              <label for="utilisateur-cercle">Cercle <span id="cercle-obligatoire" aria-hidden="true">*</span></label>
+              <select id="utilisateur-cercle" name="cercle_id">
+                <option value="">Aucun cercle</option>
+              </select>
+              <p class="form-hint">Un agent actif doit être affecté à un cercle.</p>
+            </div>
+            <div id="champs-role-statut" class="form-grid" hidden>
+              <div class="form-field">
+                <label for="utilisateur-role">Rôle</label>
+                <select id="utilisateur-role" name="role">
+                  <option value="agent">Agent</option>
+                  <option value="admin">Administrateur</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="utilisateur-statut">Statut</label>
+                <select id="utilisateur-statut" name="statut">
+                  <option value="actif">Actif</option>
+                  <option value="inactif">Inactif</option>
+                </select>
+                <p id="aide-desactivation-admin" class="form-hint" hidden>
+                  Vous ne pouvez pas désactiver votre propre compte.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button id="annuler-utilisateur" class="button" type="button">Annuler</button>
+          <button id="enregistrer-utilisateur" class="button button--primary" type="submit">
+            Créer l’agent
+          </button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="./js/pages/utilisateurs.js"></script>
   </body>
 </html>
